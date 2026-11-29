@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 19, 2026 at 11:46 AM
+-- Generation Time: Nov 28, 2026 at 01:30 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -43,7 +43,8 @@ INSERT INTO `events` (`event_id`, `event_name`, `venue`, `event_date`) VALUES
 (102, 'Web Design', 'CS Seminar Hall', '2026-11-10'),
 (103, 'Battle of Bands', 'Open Air Theatre', '2026-11-11'),
 (104, 'Short Film Fest', 'Audio Visual Room', '2026-11-11'),
-(105, 'Treasure Hunt', 'Campus Ground', '2026-11-12');
+(105, 'Treasure Hunt', 'Campus Ground', '2026-11-12'),
+(106, 'Hackathon', 'Rajagiri Auditorium', '2027-01-02');
 
 -- --------------------------------------------------------
 
@@ -67,7 +68,9 @@ INSERT INTO `participant` (`participant_id`, `name`, `college`, `phone`) VALUES
 (2, 'Ananya Nair', 'St. Albert\'s College', '9123456789'),
 (3, 'Jerome Gomez', 'Cochin University', '9988776655'),
 (4, 'Priya Menon', 'Rajagiri College', '9445566778'),
-(5, 'Akash V', 'St. Joseph\'s College', '9554433221');
+(5, 'Akash V', 'St. Joseph\'s College', '9554433221'),
+(6, 'Alex', 'Cusat', '9775816324'),
+(7, 'Alan', 'Rajagiri College', '9775816324');
 
 -- --------------------------------------------------------
 
@@ -88,7 +91,10 @@ CREATE TABLE `registration` (
 --
 
 INSERT INTO `registration` (`reg_id`, `participant_id`, `event_id`, `reg_date`, `team_name`) VALUES
-(2, 1, 101, '2026-10-19', 'Techies');
+(2, 1, 101, '2026-10-19', 'Techies'),
+(3, 6, 101, '2026-11-23', 'hexagon'),
+(4, 3, 106, '2026-11-23', 'xyz'),
+(5, 4, 104, '2026-11-23', 'Actionzz');
 
 --
 -- Indexes for dumped tables
@@ -111,7 +117,7 @@ ALTER TABLE `participant`
 --
 ALTER TABLE `registration`
   ADD PRIMARY KEY (`reg_id`),
-  ADD KEY `participant_id` (`participant_id`),
+  ADD UNIQUE KEY `unique_participant_event` (`participant_id`,`event_id`),
   ADD KEY `event_id` (`event_id`);
 
 --
@@ -119,10 +125,22 @@ ALTER TABLE `registration`
 --
 
 --
+-- AUTO_INCREMENT for table `events`
+--
+ALTER TABLE `events`
+  MODIFY `event_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=107;
+
+--
+-- AUTO_INCREMENT for table `participant`
+--
+ALTER TABLE `participant`
+  MODIFY `participant_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
 -- AUTO_INCREMENT for table `registration`
 --
 ALTER TABLE `registration`
-  MODIFY `reg_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `reg_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Constraints for dumped tables

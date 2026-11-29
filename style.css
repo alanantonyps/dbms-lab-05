@@ -1,6 +1,7 @@
 /* ============================================
    REGISTRATION — Dark · Google Gradient · v3
    Right-aligned links · Enhanced glow effects
+   + Mutual-exclusive dropdown / manual entry
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
@@ -46,7 +47,6 @@
     --spectrum: linear-gradient(90deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%);
     --spectrum-135: linear-gradient(135deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%);
     --spectrum-flow: linear-gradient(90deg, #4285F4 0%, #EA4335 25%, #FBBC05 50%, #34A853 75%, #4285F4 100%);
-    --spectrum-soft: linear-gradient(90deg, rgba(66,133,244,0.9), rgba(234,67,53,0.9), rgba(251,188,5,0.9), rgba(52,168,83,0.9));
 
     --line: rgba(148, 163, 184, 0.12);
     --line-strong: rgba(148, 163, 184, 0.22);
@@ -84,7 +84,6 @@ body {
     justify-content: center;
 }
 
-/* Ambient multi-color wash */
 body::before {
     content: '';
     position: fixed;
@@ -106,7 +105,6 @@ body::before {
     100% { transform: translate(1%, -1%) scale(1.01); }
 }
 
-/* Floating accent orbs */
 body::after {
     content: '';
     position: fixed;
@@ -122,13 +120,12 @@ body::after {
 }
 
 @keyframes orbFloat {
-    0%   { transform: translate(0, 0) scale(1);          opacity: 0.6; }
+    0%   { transform: translate(0, 0) scale(1);           opacity: 0.6; }
     33%  { transform: translate(30px, -22px) scale(1.15); opacity: 1; }
     66%  { transform: translate(-22px, 16px) scale(0.95); opacity: 0.75; }
     100% { transform: translate(16px, -10px) scale(1.1);  opacity: 0.95; }
 }
 
-/* Subtle grid texture layer */
 .page-container {
     width: 100%;
     max-width: 1120px;
@@ -145,7 +142,6 @@ body::after {
     animation: containerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1), containerGlow 12s ease-in-out 0.5s infinite alternate;
 }
 
-/* Grid texture overlay */
 .page-container::after {
     content: '';
     position: absolute;
@@ -160,7 +156,6 @@ body::after {
     z-index: 0;
 }
 
-/* Spectrum accent bar at top */
 .page-container::before {
     content: '';
     position: absolute;
@@ -182,7 +177,6 @@ body::after {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Ensure content sits above texture overlay */
 .page-container > * { position: relative; z-index: 1; }
 
 /* ---------- Headings ---------- */
@@ -251,7 +245,6 @@ h3 {
     position: relative;
 }
 
-/* Animated underline on h3 */
 h3::after {
     content: '';
     position: absolute;
@@ -284,13 +277,11 @@ h3::before {
     background: linear-gradient(135deg, var(--g-blue), #6ba3ff);
     box-shadow: 0 4px 12px rgba(66, 133, 244, 0.45);
 }
-
 .form-section:nth-of-type(2) h3::before {
     content: '2';
     background: linear-gradient(135deg, var(--g-green), #5cc777);
     box-shadow: 0 4px 12px rgba(52, 168, 83, 0.45);
 }
-
 .form-section:nth-of-type(3) h3::before {
     content: '3';
     background: linear-gradient(135deg, var(--g-yellow), #fdd663);
@@ -298,7 +289,7 @@ h3::before {
     color: #0b0f14;
 }
 
-/* ---------- Report Link — pinned top-right ---------- */
+/* ---------- Report Link ---------- */
 .report-link {
     position: absolute;
     top: 40px;
@@ -329,14 +320,11 @@ h3::before {
     50%      { background-position: 100% 50%; }
 }
 
-/* Shimmer sweep */
 .report-link::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
     transition: left 0.6s ease;
     z-index: 1;
@@ -344,16 +332,11 @@ h3::before {
 
 .report-link:hover::before { left: 100%; }
 
-.report-link span,
-.report-link .label {
-    position: relative;
-    z-index: 2;
-}
+.report-link span, .report-link .label { position: relative; z-index: 2; }
 
 .report-link::after {
     content: '';
-    width: 16px;
-    height: 16px;
+    width: 16px; height: 16px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='20' x2='18' y2='10'/%3E%3Cline x1='12' y1='20' x2='12' y2='4'/%3E%3Cline x1='6' y1='20' x2='6' y2='14'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
@@ -367,7 +350,6 @@ h3::before {
     transform: translateY(-1px);
     box-shadow: 0 8px 24px rgba(66, 133, 244, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-
 .report-link:focus-visible {
     outline: 2px solid var(--g-blue-light);
     outline-offset: 3px;
@@ -405,13 +387,10 @@ form {
 .form-section:nth-of-type(2) { animation-delay: 0.1s; }
 .form-section:nth-of-type(3) { animation-delay: 0.15s; }
 
-/* Top accent gradient line */
 .form-section::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     height: 2px;
     opacity: 0.85;
     z-index: 1;
@@ -421,31 +400,21 @@ form {
     background: linear-gradient(180deg, rgba(66, 133, 244, 0.09) 0%, rgba(18, 24, 32, 0.65) 100%);
     border-color: rgba(66, 133, 244, 0.24);
 }
-.form-section:nth-of-type(1)::before {
-    background: linear-gradient(90deg, var(--g-blue), transparent);
-}
+.form-section:nth-of-type(1)::before { background: linear-gradient(90deg, var(--g-blue), transparent); }
 
 .form-section:nth-of-type(2) {
     background: linear-gradient(180deg, rgba(52, 168, 83, 0.09) 0%, rgba(18, 24, 32, 0.65) 100%);
     border-color: rgba(52, 168, 83, 0.24);
 }
-.form-section:nth-of-type(2)::before {
-    background: linear-gradient(90deg, var(--g-green), transparent);
-}
+.form-section:nth-of-type(2)::before { background: linear-gradient(90deg, var(--g-green), transparent); }
 
 .form-section:nth-of-type(3) {
     background: linear-gradient(180deg, rgba(251, 188, 5, 0.08) 0%, rgba(18, 24, 32, 0.65) 100%);
     border-color: rgba(251, 188, 5, 0.24);
 }
-.form-section:nth-of-type(3)::before {
-    background: linear-gradient(90deg, var(--g-yellow), var(--g-red));
-}
+.form-section:nth-of-type(3)::before { background: linear-gradient(90deg, var(--g-yellow), var(--g-red)); }
 
-.form-section:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
-
+.form-section:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .form-section:nth-of-type(1):hover { border-color: rgba(66, 133, 244, 0.5); }
 .form-section:nth-of-type(2):hover { border-color: rgba(52, 168, 83, 0.5); }
 .form-section:nth-of-type(3):hover { border-color: rgba(251, 188, 5, 0.5); }
@@ -479,6 +448,7 @@ form {
     background: var(--g-blue-tint);
     border: 1px solid rgba(66, 133, 244, 0.28);
     border-radius: var(--r-pill);
+    transition: opacity 0.2s ease, background 0.2s ease;
 }
 
 .sub-label::before {
@@ -526,7 +496,7 @@ select {
     font-weight: 500;
     color: var(--text);
     background-color: var(--field-bg);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     -webkit-appearance: none;
     appearance: none;
     min-height: 46px;
@@ -634,14 +604,11 @@ button[type="submit"] {
     50%      { background-position: 100% 50%; }
 }
 
-/* Shimmer sweep on submit */
 button[type="submit"]::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     transition: left 0.6s ease;
 }
@@ -650,8 +617,7 @@ button[type="submit"]:hover::before { left: 100%; }
 
 button[type="submit"]::after {
     content: '';
-    width: 14px;
-    height: 14px;
+    width: 14px; height: 14px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
@@ -701,8 +667,7 @@ button[type="submit"]:focus-visible {
 
 .msg::before {
     flex-shrink: 0;
-    width: 22px;
-    height: 22px;
+    width: 22px; height: 22px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -716,7 +681,6 @@ button[type="submit"]:focus-visible {
     border-color: rgba(52, 168, 83, 0.35);
     color: var(--g-green-light);
 }
-
 .msg-success::before {
     content: '✓';
     background: var(--g-green);
@@ -729,7 +693,6 @@ button[type="submit"]:focus-visible {
     border-color: rgba(234, 67, 53, 0.35);
     color: var(--g-red-light);
 }
-
 .msg-error::before {
     content: '!';
     background: var(--g-red);
@@ -759,8 +722,7 @@ button[type="submit"]:focus-visible {
     left: 13px;
     top: 50%;
     transform: translateY(-50%);
-    width: 14px;
-    height: 14px;
+    width: 14px; height: 14px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FBBC05' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
@@ -770,8 +732,6 @@ button[type="submit"]:focus-visible {
 /* ============================================
    MOTION & GLOW LAYER
    ============================================ */
-
-/* Rotating "comet" border needs a typed custom property */
 @property --angle {
     syntax: '<angle>';
     inherits: false;
@@ -833,15 +793,12 @@ button[type="submit"]:focus-visible {
     50%      { box-shadow: 0 0 26px -2px rgba(234, 67, 53, 0.45); }
 }
 
-/* Hero icon + pill */
 h2::after { animation: fieldIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards; }
 
-/* Step number badges pop on hover / focus */
 h3::before { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .form-section:hover h3::before,
 .form-section:focus-within h3::before { transform: scale(1.14) rotate(-6deg); }
 
-/* h3 underline: flowing spectrum that grows when the section is active */
 h3::after {
     background: var(--spectrum-flow);
     background-size: 200% 100%;
@@ -852,7 +809,6 @@ h3::after {
 .form-section:hover h3::after,
 .form-section:focus-within h3::after { width: 150px; opacity: 1; }
 
-/* Section "comet" border: a bright arc circles the box on hover / focus */
 .form-section:nth-of-type(1) { --c: #6ba3ff; }
 .form-section:nth-of-type(2) { --c: #5cc777; }
 .form-section:nth-of-type(3) { --c: #ffd23f; }
@@ -877,10 +833,8 @@ h3::after {
 .form-section:hover::after { opacity: 0.5; animation-play-state: running; }
 .form-section:focus-within::after { opacity: 1; animation-play-state: running; }
 
-/* Pulsing "OR" dot */
 .sub-label::before { animation: dotPulse 2s ease-in-out infinite; }
 
-/* Fields: staggered entrance, label lights up while typing */
 .field-group { animation: fieldIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 .form-section .field-group:nth-of-type(1) { animation-delay: 0.22s; }
 .form-section .field-group:nth-of-type(2) { animation-delay: 0.28s; }
@@ -892,7 +846,6 @@ h3::after {
 .form-section:nth-of-type(2) .field-group:focus-within .field-label { color: var(--g-green-light); }
 .form-section:nth-of-type(3) .field-group:focus-within .field-label { color: var(--g-yellow-light); }
 
-/* Input glow on focus (outer bloom added to the existing ring) */
 input[type="text"]:focus,
 input[type="date"]:focus,
 select:focus {
@@ -906,25 +859,65 @@ select:focus {
     box-shadow: 0 0 0 3px var(--g-yellow-ring), 0 0 26px rgba(251, 188, 5, 0.35), inset 0 0 12px rgba(251, 188, 5, 0.08);
 }
 
-/* Idle shimmer sweeps across both gradient buttons */
 .report-link::before,
 button[type="submit"]::before {
     animation: idleShimmer 6s ease-in-out 2.5s infinite;
 }
 
-/* Messages: success glows, error shakes */
 .msg-success { animation: msgIn 0.3s cubic-bezier(0.16, 1, 0.3, 1), successGlow 2.4s ease-in-out 0.3s 2; }
 .msg-error   { animation: msgIn 0.3s cubic-bezier(0.16, 1, 0.3, 1), shake 0.5s ease 0.3s, errorGlow 2.4s ease-in-out 0.3s 2; }
 
-/* Note fades in last */
 .note { animation: fieldIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards; }
+
+/* ============================================
+   DISABLED / LOCKED STATE (mutual exclusivity)
+   ============================================ */
+input.is-disabled,
+select.is-disabled,
+input:disabled,
+select:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: rgba(26, 34, 45, 0.5);
+    border-color: rgba(148, 163, 184, 0.12);
+    color: var(--text-muted);
+    box-shadow: none;
+}
+
+input.is-disabled:hover,
+select.is-disabled:hover,
+input:disabled:hover,
+select:disabled:hover {
+    border-color: rgba(148, 163, 184, 0.12);
+    background: rgba(26, 34, 45, 0.5);
+}
+
+input.is-disabled:focus,
+select.is-disabled:focus,
+input:disabled:focus,
+select:disabled:focus {
+    border-color: rgba(148, 163, 184, 0.12);
+    box-shadow: none;
+}
+
+/* Fade out the "OR Enter ..." block when the dropdown is active */
+.sub-label.is-muted {
+    opacity: 0.55;
+    background: rgba(148, 163, 184, 0.08);
+    border-color: rgba(148, 163, 184, 0.15);
+    color: var(--text-muted);
+}
+
+.sub-label.is-muted::before {
+    background: var(--text-muted);
+    box-shadow: none;
+    animation: none;
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
     .page-container { padding: 32px 28px 28px; }
-
     form { grid-template-columns: 1fr; gap: 16px; }
-
     .form-section:nth-of-type(3) {
         grid-column: 1 / -1;
         grid-template-columns: 1fr 1fr;
@@ -933,13 +926,11 @@ button[type="submit"]::before {
             "team date"
             "button button";
     }
-
     .form-section:nth-of-type(3) button[type="submit"] { width: 100%; }
 }
 
 @media (max-width: 760px) {
     h2 { padding-right: 0; min-height: auto; }
-
     .report-link {
         position: static;
         margin: 12px 0 4px;
@@ -949,19 +940,12 @@ button[type="submit"]::before {
 
 @media (max-width: 640px) {
     body { padding: 20px 12px 28px; }
-
     .page-container { padding: 26px 20px 22px; border-radius: var(--r-lg); }
-
     h2 { font-size: 1.35rem; }
-
     h2::before { width: 32px; height: 32px; }
-
     h2::after { font-size: 0.64rem; padding: 4px 10px; }
-
     form { gap: 14px; margin-top: 20px; }
-
     .form-section { padding: 20px 18px 18px; }
-
     .form-section:nth-of-type(3) {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -970,24 +954,17 @@ button[type="submit"]::before {
             "date"
             "button";
     }
-
     .form-section:nth-of-type(3) button[type="submit"] { width: 100%; }
-
     input[type="text"],
     input[type="date"],
     select { padding: 11px 13px; font-size: 0.92rem; min-height: 44px; }
-
     button[type="submit"] { height: 46px; font-size: 0.9rem; }
-
     .note { display: block; }
-
     .report-link { font-size: 0.8rem; padding: 9px 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
